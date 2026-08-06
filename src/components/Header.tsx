@@ -4,8 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useUser } from "@/context/UserContext";
-
-// 1. ADDED THEME TOGGLE IMPORT
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
@@ -31,22 +29,23 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           
           {/* Logo & Title Section */}
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
             <div className="bg-white/20 p-1 rounded-xl group-hover:bg-white/30 transition-all overflow-hidden flex items-center justify-center">
               <img 
                 src="/logo.jpg" 
                 alt="Marwari College Logo" 
-                className="w-8 h-8 rounded-lg object-cover" 
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-cover" 
               />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight">Marwari College</h1>
-              <p className="text-xs text-blue-200 -mt-0.5 tracking-wider uppercase">Complaint Portal</p>
+              {/* Scaled down text for mobile, normal size for screens (sm+) */}
+              <h1 className="text-base sm:text-xl font-bold tracking-tight">Marwari College</h1>
+              <p className="text-[10px] sm:text-xs text-blue-200 -mt-0.5 tracking-wider uppercase">Complaint Portal</p>
             </div>
           </Link>
 
           {/* Navigation Links */}
-          <nav className="flex items-center gap-1 sm:gap-2">
+          <nav className="flex items-center gap-2 sm:gap-2">
             
             {/* GenZ Navigation Links */}
             <div className="hidden md:flex items-center gap-1 mr-2 border-r border-white/20 pr-2">
@@ -69,13 +68,13 @@ export default function Header() {
                 </Link>
             </div>
 
-            {/* 2. ADDED THE THEME TOGGLE COMPONENT HERE */}
+            {/* THEME TOGGLE COMPONENT */}
             <ThemeToggle />
 
-            {/* Elevated Report Button */}
+            {/* Elevated Report Button - HIDDEN ON MOBILE (added hidden md:inline-flex) */}
             <Link
               href="/submit"
-              className={`px-4 py-2 rounded-full text-sm font-bold shadow-md transition-all transform hover:-translate-y-0.5 ml-1 sm:ml-2 ${
+              className={`hidden md:inline-flex items-center px-4 py-2 rounded-full text-sm font-bold shadow-md transition-all transform hover:-translate-y-0.5 ml-1 sm:ml-2 ${
                 pathname === "/submit" ? "bg-white text-blue-800" : "bg-white/10 hover:bg-white/25 text-white"
               }`}
             >
@@ -90,7 +89,7 @@ export default function Header() {
                 <div className="hidden sm:block w-px h-6 bg-white/20 mx-1" />
                 <Link
                   href="/admin"
-                  className={`px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition-all flex items-center gap-1.5 ${
+                  className={`hidden sm:flex px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition-all items-center gap-1.5 ${
                     pathname === "/admin" ? "bg-white/15" : ""
                   }`}
                 >
@@ -98,7 +97,7 @@ export default function Header() {
                 </Link>
                 <button
                   onClick={handleAdminLogout}
-                  className="px-3 py-2 rounded-lg text-sm font-medium hover:bg-red-500/30 transition-all text-red-200 hover:text-red-100"
+                  className="px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium hover:bg-red-500/30 transition-all text-red-200 hover:text-red-100"
                 >
                   Logout
                 </button>
@@ -108,7 +107,7 @@ export default function Header() {
                 <div className="hidden sm:block w-px h-6 bg-white/20 mx-1" />
                 <Link
                   href="/my-complaints"
-                  className={`px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition-all ${
+                  className={`hidden sm:block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition-all ${
                     pathname === "/my-complaints" ? "bg-white/15" : ""
                   }`}
                 >
@@ -119,7 +118,7 @@ export default function Header() {
                 </span>
                 <button
                   onClick={handleUserLogout}
-                  className="px-3 py-2 rounded-lg text-sm font-medium hover:bg-red-500/30 transition-all text-red-200 hover:text-red-100"
+                  className="px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium hover:bg-red-500/30 transition-all text-red-200 hover:text-red-100"
                 >
                   Logout
                 </button>
@@ -129,7 +128,7 @@ export default function Header() {
                 <div className="hidden sm:block w-px h-6 bg-white/20 mx-1" />
                 <Link
                   href="/login"
-                  className="px-5 py-2 rounded-full text-sm font-bold bg-white text-blue-800 dark:text-gray-900 hover:bg-blue-50 shadow-md transition-all transform hover:-translate-y-0.5 ml-1"
+                  className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-blue-800 dark:text-gray-900 hover:bg-blue-50 shadow-md transition-all transform hover:-translate-y-0.5 ml-1"
                 >
                   Login
                 </Link>
